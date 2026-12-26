@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/userController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.get('/search', c.search);
+router.get('/dashboard', c.dashboard);
+router.get('/:id', c.profile);
+router.put('/profile', c.updateProfile);
+module.exports = router;

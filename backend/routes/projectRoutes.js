@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/projectController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.get('/', c.list);
+router.post('/', c.create);
+router.get('/:id', c.get);
+router.put('/:id', c.update);
+router.delete('/:id', c.remove);
+router.post('/:id/members', c.addMember);
+router.delete('/:id/members/:userId', c.removeMember);
+router.get('/:id/progress', c.progress);
+module.exports = router;

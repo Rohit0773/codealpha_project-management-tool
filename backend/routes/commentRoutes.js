@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/commentController');
+const { protect } = require('../middleware/authMiddleware');
+router.use(protect);
+router.get('/:taskId', c.list);
+router.post('/:taskId', c.create);
+router.put('/item/:id', c.update);
+router.delete('/item/:id', c.remove);
+module.exports = router;
